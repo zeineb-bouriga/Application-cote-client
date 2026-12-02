@@ -1,11 +1,13 @@
-import { Component, signal } from '@angular/core';
-import { Conference } from '../../models/conference';
+import { Component, output, signal } from '@angular/core';
+import { Conference } from '../../../models/conference';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Card } from '../../../core/card/card';
+import { Favorite } from '../../../core/favorite/favorite';
 
 @Component({
   selector: 'app-conference-list',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule,Card,Favorite],
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css',
 })
@@ -127,6 +129,12 @@ export class ConferenceList {
   }else{
     this.favoriteList().push(conf);
   }
+ }
+ liker(confId:number){
+  return this.confList.update(
+    confs=>confs.map((conf)=>conf.id==confId? {...conf, nbLikes:conf.nbLikes+1}:conf)
+  );
+  
  }
 
  search(){
